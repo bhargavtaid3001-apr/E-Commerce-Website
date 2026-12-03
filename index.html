@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="FASHIONISTA — Editorial Gen-Z fashion storefront featuring curated streetwear, tailored classics, accessories, live flash drops, and instant bag checkout."
+  />
+  <title>FASHIONISTA — Contemporary Editorial Fashion Store</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Utility Promo Bar + Sticky Header -->
+  <header class="site-header">
+    <div class="promo-strip" role="region" aria-label="Store announcements">
+      <div class="container promo-strip-inner">
+        <span>FREE EXPRESS SHIPPING ON ORDERS OVER <span id="promo-shipping-threshold">$120</span></span>
+        <span class="promo-divider" aria-hidden="true">•</span>
+        <span>NEW SEASON DROPS LIVE NOW</span>
+        <span class="promo-divider" aria-hidden="true">•</span>
+        <span>USE CODE <strong>FASHIONISTA20</strong> FOR EXTRA 20% OFF</span>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <div class="container nav-container">
+        <!-- Brand Logo -->
+        <a href="#top" class="brand-logo" aria-label="FASHIONISTA Home">
+          FASHIONISTA<span class="brand-accent" aria-hidden="true">.</span>
+        </a>
+
+        <!-- Live Pill Search Bar -->
+        <div class="search-bar-wrapper" role="search">
+          <label for="search-input" class="sr-only">
+            Search for products, styles, trends
+          </label>
+          <span class="search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search for products, styles, trends..."
+            aria-label="Search for products, styles, trends"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="search-clear-btn"
+            class="search-clear-btn"
+            aria-label="Clear search query"
+            hidden
+          >
+            &times;
+          </button>
+          <div
+            id="search-dropdown"
+            class="search-dropdown"
+            role="listbox"
+            aria-label="Instant search results"
+            hidden
+          ></div>
+        </div>
+
+        <!-- Header Action Icons & Login Trigger -->
+        <div class="nav-actions">
+          <div class="currency-switcher">
+            <select id="currency-select" class="currency-select" aria-label="Select currency">
+              <option value="USD" selected>$ USD</option>
+              <option value="EUR">€ EUR</option>
+              <option value="GBP">£ GBP</option>
+              <option value="INR">₹ INR</option>
+              <option value="AED">د.إ AED</option>
+              <option value="CAD">C$ CAD</option>
+              <option value="AUD">A$ AUD</option>
+              <option value="JPY">¥ JPY</option>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            id="wishlist-nav-btn"
+            class="icon-action-btn"
+            aria-label="Open wishlist drawer"
+          >
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span id="wishlist-count" class="badge-count" aria-live="polite">0</span>
+          </button>
+
+          <button
+            type="button"
+            id="cart-nav-btn"
+            class="icon-action-btn"
+            aria-label="Open shopping bag drawer"
+          >
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span id="cart-count" class="badge-count" aria-live="polite">0</span>
+          </button>
+
+          <button
+            type="button"
+            id="profile-nav-btn"
+            class="icon-action-btn profile-nav-btn"
+            aria-label="Open member account"
+          >
+            <span id="profile-avatar-badge" class="profile-avatar-badge">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            id="login-nav-btn"
+            class="btn-login"
+            aria-label="Open login modal"
+          >
+            Login
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- 2. Full-Width Editorial Hero Banner -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <img
+        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&q=80"
+        alt="Editorial fashion model styled in contemporary summer streetwear"
+        class="hero-bg-image"
+      />
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <span class="hero-eyebrow">SS26 CURATED DROP</span>
+        <h1 id="hero-title" class="hero-title">Summer Sale is Here!</h1>
+        <p class="hero-subtitle">
+          Up to 50% off on selected styles. Refresh your wardrobe with the latest trends.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalog-section" class="btn-hero-primary">
+            Shop Now
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="#categories-section" class="btn-hero-outline">Explore Edits</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Live Flash Sale Ticker Bar -->
+    <section class="flash-sale-banner" aria-label="Flash sale countdown">
+      <div class="container flash-sale-inner">
+        <div class="flash-sale-copy">
+          <span class="flash-bolt" aria-hidden="true">⚡</span>
+          <span class="flash-text">
+            <strong>Flash Sale: Extra 20% OFF!</strong> Ends in
+          </span>
+        </div>
+
+        <div
+          id="flash-countdown"
+          class="countdown-timer"
+          role="timer"
+          aria-label="Flash sale countdown timer"
+        >
+          <div class="countdown-unit">
+            <span id="timer-hours" class="countdown-digits">02</span>
+            <span class="countdown-label">HRS</span>
+          </div>
+          <span class="countdown-colon" aria-hidden="true">:</span>
+          <div class="countdown-unit">
+            <span id="timer-minutes" class="countdown-digits">15</span>
+            <span class="countdown-label">MIN</span>
+          </div>
+          <span class="countdown-colon" aria-hidden="true">:</span>
+          <div class="countdown-unit">
+            <span id="timer-seconds" class="countdown-digits">42</span>
+            <span class="countdown-label">SEC</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="copy-promo-btn"
+          class="flash-promo-pill"
+          aria-label="Copy promo code NEWME20"
+        >
+          CODE: <strong>NEWME20</strong>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Main Storefront Layout (2-Column Grid: Sidebar + Catalog) -->
+    <section id="catalog-section" class="storefront-section" aria-label="Product catalog and filters">
+      <div class="container storefront-layout">
+        <!-- Left Sticky Filter Sidebar -->
+        <aside id="filter-sidebar" class="filter-sidebar" aria-label="Filter products">
+          <div class="filter-drawer-header">
+            <h2 class="filter-drawer-title">Filter Styles</h2>
+            <button
+              type="button"
+              id="close-filters-btn"
+              class="btn-close-panel"
+              aria-label="Close filters panel"
+            >
+              &times;
+            </button>
+          </div>
+
+          <div class="filter-panel-inner">
+            <div class="filter-top-row">
+              <h2 class="filter-heading">Filters</h2>
+              <button
+                type="button"
+                id="clear-filters-btn"
+                class="btn-clear-filters"
+              >
+                Clear All Filters
+              </button>
+            </div>
+
+            <!-- Category Filter -->
+            <fieldset class="filter-group">
+              <legend class="filter-legend">Category</legend>
+              <div class="filter-checkbox-list">
+                <label class="checkbox-label" for="cat-women">
+                  <input type="checkbox" id="cat-women" name="category" value="women" aria-label="Filter by Women category" />
+                  <span class="checkbox-box" aria-hidden="true"></span>
+                  <span class="checkbox-text">Women</span>
+                  <span class="filter-item-count" data-count-cat="women"></span>
+                </label>
+                <label class="checkbox-label" for="cat-men">
+                  <input type="checkbox" id="cat-men" name="category" value="men" aria-label="Filter by Men category" />
+                  <span class="checkbox-box" aria-hidden="true"></span>
+                  <span class="checkbox-text">Men</span>
+                  <span class="filter-item-count" data-count-cat="men"></span>
+                </label>
+                <label class="checkbox-label" for="cat-accessories">
+                  <input type="checkbox" id="cat-accessories" name="category" value="accessories" aria-label="Filter by Accessories category" />
+                  <span class="checkbox-box" aria-hidden="true"></span>
+                  <span class="checkbox-text">Accessories</span>
+                  <span class="filter-item-count" data-count-cat="accessories"></span>
+                </label>
+                <label class="checkbox-label" for="cat-streetwear">
+                  <input type="checkbox" id="cat-streetwear" name="category" value="streetwear" aria-label="Filter by Streetwear category" />
+                  <span class="checkbox-box" aria-hidden="true"></span>
+                  <span class="checkbox-text">Streetwear</span>
+                  <span class="filter-item-count" data-count-cat="streetwear"></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Price Filter -->
+            <fieldset class="filter-group">
+              <legend class="filter-legend">Price</legend>
+              <div class="filter-checkbox-list">
+                <label class="checkbox-label" for="price-under-50">
+                  <input type="checkbox" id="price-under-50" name="price" value="under-50" aria-label="Filter by price Under 50 dollars" />
+                  <span class="checkbox-box" aria-hidden="true"></span>
+                  <span class="checkbox-text" data-price-label="under-50">Under $50</span>
+                </label>
+                <label class="checkbox-label" for="price-50-100">
+                  <input type="checkbox" id="price-50-100" name="price" value="50-100" aria-label="Filter by price 50 to 100 dollars" />
+                  <span class="checkbox-box" aria-hidden="true"></span>
+                  <span class="checkbox-text" data-price-label="50-100">$50–$100</span>
+                </label>
+                <label class="checkbox-label" for="price-100-plus">
+                  <input type="checkbox" id="price-100-plus" name="price" value="100-plus" aria-label="Filter by price 100 dollars and above" />
+                  <span class="checkbox-box" aria-hidden="true"></span>
+                  <span class="checkbox-text" data-price-label="100-plus">$100+</span>
+                </label>
+              </div>
+
+              <div class="price-slider-block">
+                <div class="price-slider-header">
+                  <label for="price-range-slider" class="price-slider-label">
+                    Max Price Cap
+                  </label>
+                  <span id="price-range-value" class="price-range-readout">$200</span>
+                </div>
+                <input
+                  type="range"
+                  id="price-range-slider"
+                  class="price-range-slider"
+                  min="30"
+                  max="200"
+                  step="5"
+                  value="200"
+                  aria-label="Maximum price cap in dollars"
+                />
+              </div>
+            </fieldset>
+
+            <!-- Color Swatches Filter -->
+            <fieldset class="filter-group">
+              <legend class="filter-legend">Color</legend>
+              <div class="color-swatch-grid">
+                <label class="swatch-filter-item" for="color-black" title="Black">
+                  <input type="checkbox" id="color-black" name="color" value="Black" aria-label="Filter by Black color" />
+                  <span class="swatch-visual swatch-black" aria-hidden="true"></span>
+                  <span class="swatch-name">Black</span>
+                </label>
+                <label class="swatch-filter-item" for="color-white" title="White">
+                  <input type="checkbox" id="color-white" name="color" value="White" aria-label="Filter by White color" />
+                  <span class="swatch-visual swatch-white" aria-hidden="true"></span>
+                  <span class="swatch-name">White</span>
+                </label>
+                <label class="swatch-filter-item" for="color-blue" title="Blue">
+                  <input type="checkbox" id="color-blue" name="color" value="Blue" aria-label="Filter by Blue color" />
+                  <span class="swatch-visual swatch-blue" aria-hidden="true"></span>
+                  <span class="swatch-name">Blue</span>
+                </label>
+                <label class="swatch-filter-item" for="color-beige" title="Beige">
+                  <input type="checkbox" id="color-beige" name="color" value="Beige" aria-label="Filter by Beige color" />
+                  <span class="swatch-visual swatch-beige" aria-hidden="true"></span>
+                  <span class="swatch-name">Beige</span>
+                </label>
+                <label class="swatch-filter-item" for="color-red" title="Red">
+                  <input type="checkbox" id="color-red" name="color" value="Red" aria-label="Filter by Red color" />
+                  <span class="swatch-visual swatch-red" aria-hidden="true"></span>
+                  <span class="swatch-name">Red</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+        </aside>
+
+        <!-- Right Catalog Content Area -->
+        <div class="catalog-content">
+          <!-- Shop by Category Cards -->
+          <section id="categories-section" class="categories-block" aria-labelledby="categories-heading">
+            <div class="section-header-row">
+              <div>
+                <span class="section-kicker">CURATED DEPARTMENTS</span>
+                <h2 id="categories-heading" class="section-heading">Shop by Category</h2>
+              </div>
+              <button
+                type="button"
+                id="reset-category-card-btn"
+                class="btn-text-link"
+                hidden
+              >
+                View All Collections
+              </button>
+            </div>
+
+            <div class="category-cards-grid">
+              <button
+                type="button"
+                class="category-card"
+                data-category-trigger="men"
+                aria-pressed="false"
+              >
+                <div class="category-thumb-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=600&q=80"
+                    alt="Men's contemporary tailored and street fashion"
+                    class="category-thumb"
+                  />
+                </div>
+                <div class="category-card-meta">
+                  <h3 class="category-card-title">Men</h3>
+                  <p class="category-card-sub">Structured denim &amp; modern tailoring</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="category-card"
+                data-category-trigger="women"
+                aria-pressed="false"
+              >
+                <div class="category-thumb-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=80"
+                    alt="Women's editorial summer silhouettes and blazers"
+                    class="category-thumb"
+                  />
+                </div>
+                <div class="category-card-meta">
+                  <h3 class="category-card-title">Women</h3>
+                  <p class="category-card-sub">Editorial linen, corsets &amp; coats</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="category-card"
+                data-category-trigger="accessories"
+                aria-pressed="false"
+              >
+                <div class="category-thumb-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1526820463237-60878cb9b484?auto=format&fit=crop&w=600&q=80"
+                    alt="Minimalist leather footwear and structured fashion bags"
+                    class="category-thumb"
+                  />
+                </div>
+                <div class="category-card-meta">
+                  <h3 class="category-card-title">Accessories</h3>
+                  <p class="category-card-sub">Architectural totes, bags &amp; loafers</p>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <!-- Sorting & Catalog Toolbar -->
+          <div class="catalog-toolbar">
+            <div class="toolbar-left">
+              <button
+                type="button"
+                id="mobile-filter-btn"
+                class="btn-mobile-filter"
+                aria-controls="filter-sidebar"
+                aria-expanded="false"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" y1="21" x2="4" y2="14"></line>
+                  <line x1="4" y1="10" x2="4" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12" y2="3"></line>
+                  <line x1="20" y1="21" x2="20" y2="16"></line>
+                  <line x1="20" y1="12" x2="20" y2="3"></line>
+                  <line x1="1" y1="14" x2="7" y2="14"></line>
+                  <line x1="9" y1="8" x2="15" y2="8"></line>
+                  <line x1="17" y1="16" x2="23" y2="16"></line>
+                </svg>
+                Filters
+              </button>
+              <p id="results-count" class="results-count" aria-live="polite">
+                Showing 12 of 12 styles
+              </p>
+            </div>
+
+            <div class="sort-control">
+              <label for="sort-select" class="sort-label">Sort by:</label>
+              <select
+                id="sort-select"
+                class="sort-select"
+                aria-label="Sort products"
+              >
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="newest">Newest Arrivals</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Filter Chips -->
+          <div
+            id="active-filters-bar"
+            class="active-filters-bar"
+            aria-live="polite"
+            hidden
+          ></div>
+
+          <!-- Product Grid -->
+          <div id="product-grid" class="product-grid" aria-live="polite"></div>
+
+          <!-- Empty Filter State -->
+          <div id="empty-catalog-state" class="empty-catalog-state" hidden>
+            <div class="empty-icon" aria-hidden="true">✦</div>
+            <h3>No matching styles found</h3>
+            <p>
+              Try adjusting your price range, color swatches, or search query to uncover more curated pieces.
+            </p>
+            <button
+              type="button"
+              id="empty-reset-btn"
+              class="btn-primary-dark"
+            >
+              Reset All Filters
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Customer Testimonials Section -->
+    <section id="testimonials-section" class="testimonials-section" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-kicker">COMMUNITY LOVED</span>
+          <h2 id="testimonials-heading" class="section-heading">What Our Customers Say</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">
+              ★★★★★
+            </div>
+            <blockquote class="testimonial-quote">
+              “The Oversized Linen Blazer drapes effortlessly like designer tailoring twice the price. Wore it straight out of the box to a gallery opening and got asked where it was from all night.”
+            </blockquote>
+            <div class="testimonial-author">
+              <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&q=80"
+                alt="Portrait of Elena Vance, verified buyer"
+                class="testimonial-avatar"
+              />
+              <div>
+                <p class="author-name">Elena Vance</p>
+                <p class="author-meta">
+                  <span class="verified-badge">Verified Buyer</span> • Oversized Linen Blazer
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">
+              ★★★★★
+            </div>
+            <blockquote class="testimonial-quote">
+              “Obsessed with the Vintage Wash Denim Jacket and Chunky Loafers. Heavyweight fabric, crisp stitching, and the NEWME20 flash discount made checkout feel unreal.”
+            </blockquote>
+            <div class="testimonial-author">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80"
+                alt="Portrait of Marcus Sterling, verified buyer"
+                class="testimonial-avatar"
+              />
+              <div>
+                <p class="author-name">Marcus Sterling</p>
+                <p class="author-meta">
+                  <span class="verified-badge">Verified Buyer</span> • Vintage Wash Denim Jacket
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">
+              ★★★★★
+            </div>
+            <blockquote class="testimonial-quote">
+              “Fast two-day shipping and zero guesswork with the quick-view size chart. The Ribbed Corset Top fits true to size and holds its structure even after multiple washes.”
+            </blockquote>
+            <div class="testimonial-author">
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=80"
+                alt="Portrait of Zara Kapoor, verified buyer"
+                class="testimonial-avatar"
+              />
+              <div>
+                <p class="author-name">Zara Kapoor</p>
+                <p class="author-meta">
+                  <span class="verified-badge">Verified Buyer</span> • Ribbed Corset Top
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Newsletter Banner Section -->
+    <section id="newsletter-section" class="newsletter-section" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <div class="newsletter-banner">
+          <div class="newsletter-copy">
+            <span class="newsletter-kicker">VIP ACCESS</span>
+            <h2 id="newsletter-heading" class="newsletter-title">Stay in the Loop!</h2>
+            <p class="newsletter-subtitle">
+              Sign up for exclusive offers, new arrivals, and more.
+            </p>
+          </div>
+
+          <div class="newsletter-form-wrap">
+            <form id="newsletter-form" class="newsletter-form" novalidate>
+              <label for="newsletter-email" class="sr-only">
+                Email address for newsletter
+              </label>
+              <input
+                type="email"
+                id="newsletter-email"
+                class="newsletter-input"
+                name="email"
+                placeholder="Enter your email address..."
+                aria-label="Email address for newsletter"
+                required
+              />
+              <button type="submit" class="btn-newsletter">Subscribe</button>
+            </form>
+            <p
+              id="newsletter-feedback"
+              class="newsletter-feedback"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Multi-Column Dark Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-column">
+        <h3 class="footer-heading">Account</h3>
+        <ul class="footer-links">
+          <li><button type="button" class="footer-link-btn" data-open-login>Sign In / Register</button></li>
+          <li><button type="button" class="footer-link-btn" data-open-cart>My Shopping Bag</button></li>
+          <li><button type="button" class="footer-link-btn" data-open-wishlist>Saved Wishlist</button></li>
+          <li><button type="button" class="footer-link-btn" data-open-dashboard-tab="orders">Order History &amp; Tracking</button></li>
+          <li><button type="button" class="footer-link-btn" data-open-dashboard-tab="coupons">My Coupons &amp; Rewards</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3 class="footer-heading">Help</h3>
+        <ul class="footer-links">
+          <li><a href="#catalog-section" class="footer-link">Size &amp; Fit Guide</a></li>
+          <li><a href="#newsletter-section" class="footer-link">Shipping &amp; Express Delivery</a></li>
+          <li><button type="button" class="footer-link-btn" data-open-dashboard-tab="support">Help &amp; Support Concierge</button></li>
+          <li><button type="button" class="footer-link-btn" data-open-dashboard-tab="report">Report an App Issue</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3 class="footer-heading">Policies</h3>
+        <ul class="footer-links">
+          <li><button type="button" class="footer-link-btn" data-toast-info="30-day complimentary returns on all unworn pieces with tags.">Returns &amp; Exchanges</button></li>
+          <li><button type="button" class="footer-link-btn" data-toast-info="Your shopping data is encrypted and stored locally on your device.">Privacy Policy</button></li>
+          <li><button type="button" class="footer-link-btn" data-toast-info="Standard FASHIONISTA Studio Terms &amp; Conditions apply to flash drops.">Terms of Service</button></li>
+          <li><button type="button" class="footer-link-btn" data-toast-info="100% OEKO-TEX certified linen and recycled denim initiatives.">Sustainability Pledge</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3 class="footer-heading">Follow Us</h3>
+        <p class="footer-brand-note">
+          Contemporary silhouettes curated for the next generation of editorial dressing.
+        </p>
+        <div class="social-links" aria-label="Social media channels">
+          <a
+            href="#top"
+            class="social-icon-link"
+            aria-label="Follow FASHIONISTA on Instagram"
+            data-toast-info="Opening FASHIONISTA (@fashionista.studio) feed preview"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a
+            href="#top"
+            class="social-icon-link"
+            aria-label="Follow FASHIONISTA on TikTok"
+            data-toast-info="Follow @fashionista.drops for daily lookbooks"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+            </svg>
+          </a>
+          <a
+            href="#top"
+            class="social-icon-link"
+            aria-label="Follow FASHIONISTA on X"
+            data-toast-info="Connect with @fashionistahq on X"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4l16 16"></path>
+              <path d="M20 4L4 20"></path>
+            </svg>
+          </a>
+          <a
+            href="#top"
+            class="social-icon-link"
+            aria-label="Watch FASHIONISTA Runway on YouTube"
+            data-toast-info="Watch our SS26 Runway Film on YouTube"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span class="footer-logo">FASHIONISTA<span class="brand-accent" aria-hidden="true">.</span></span>
+        <p class="copyright-text">
+          &copy; 2026 FASHIONISTA Studio. All rights reserved. Built for Web Dev I Capstone.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Modal / Drawer Backdrop -->
+  <div id="overlay-backdrop" class="overlay-backdrop" hidden></div>
+
+  <!-- 5A. Product Quick-View Modal -->
+  <div
+    id="quick-view-modal"
+    class="modal-dialog quick-view-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qv-title"
+    hidden
+  >
+    <button
+      type="button"
+      id="qv-close-btn"
+      class="modal-close-btn"
+      aria-label="Close product quick view"
+    >
+      &times;
+    </button>
+
+    <div class="quick-view-grid">
+      <div class="qv-image-stage">
+        <img
+          id="qv-image"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 4'%3E%3Crect width='3' height='4' fill='%23f4f4f6'/%3E%3C/svg%3E"
+          alt="Selected fashion item preview"
+          class="qv-image"
+        />
+        <span id="qv-badge" class="product-badge"></span>
+      </div>
+
+      <div class="qv-details">
+        <div class="qv-meta-top">
+          <span id="qv-category" class="qv-category"></span>
+          <span id="qv-rating" class="qv-rating"></span>
+        </div>
+
+        <h2 id="qv-title" class="qv-title"></h2>
+
+        <div class="qv-price-row">
+          <span id="qv-price" class="qv-price"></span>
+          <span id="qv-original-price" class="qv-original-price"></span>
+          <span id="qv-savings" class="qv-savings"></span>
+        </div>
+
+        <p id="qv-description" class="qv-description"></p>
+
+        <div class="qv-specs-box">
+          <p id="qv-fabric" class="qv-spec-line"></p>
+          <p id="qv-fit" class="qv-spec-line"></p>
+        </div>
+
+        <!-- Quick-View Color Selector -->
+        <div class="qv-option-block">
+          <div class="qv-option-header">
+            <span class="qv-option-label">Color: <strong id="qv-selected-color"></strong></span>
+          </div>
+          <div id="qv-color-options" class="qv-color-dots" role="radiogroup" aria-label="Choose product color"></div>
+        </div>
+
+        <!-- Quick-View Size Selector + Size Chart Toggle -->
+        <div class="qv-option-block">
+          <div class="qv-option-header">
+            <span class="qv-option-label">Size: <strong id="qv-selected-size"></strong></span>
+            <button
+              type="button"
+              id="toggle-size-chart-btn"
+              class="btn-size-guide"
+              aria-expanded="false"
+              aria-controls="qv-size-chart"
+            >
+              Size Chart
+            </button>
+          </div>
+          <div id="qv-size-options" class="qv-size-pills" role="radiogroup" aria-label="Choose product size"></div>
+
+          <div id="qv-size-chart" class="size-chart-table-wrap" hidden>
+            <table class="size-chart-table">
+              <thead>
+                <tr>
+                  <th>Size</th>
+                  <th>Chest (in)</th>
+                  <th>Waist (in)</th>
+                  <th>Hip (in)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>XS</td><td>31–33</td><td>24–26</td><td>34–36</td></tr>
+                <tr><td>S</td><td>34–35</td><td>27–28</td><td>37–38</td></tr>
+                <tr><td>M</td><td>36–37</td><td>29–30</td><td>39–40</td></tr>
+                <tr><td>L</td><td>38–40</td><td>31–33</td><td>41–43</td></tr>
+                <tr><td>XL</td><td>41–43</td><td>34–36</td><td>44–46</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quantity Stepper & Actions -->
+        <div class="qv-actions-row">
+          <div class="qty-stepper" aria-label="Select quantity">
+            <button type="button" id="qv-qty-minus" class="qty-btn" aria-label="Decrease quantity">&minus;</button>
+            <span id="qv-qty-value" class="qty-value" aria-live="polite">1</span>
+            <button type="button" id="qv-qty-plus" class="qty-btn" aria-label="Increase quantity">+</button>
+          </div>
+
+          <button type="button" id="qv-add-to-cart-btn" class="btn-primary-dark qv-add-btn">
+            Add to Cart
+          </button>
+
+          <button
+            type="button"
+            id="qv-wishlist-btn"
+            class="btn-icon-square"
+            aria-label="Toggle wishlist"
+            aria-pressed="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5B. Slide-Out Shopping Bag Drawer -->
+  <aside
+    id="cart-drawer"
+    class="slide-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <div>
+        <h2 id="cart-drawer-title" class="drawer-title">Shopping Bag</h2>
+        <p id="cart-drawer-subtitle" class="drawer-subtitle">0 items selected</p>
+      </div>
+      <button
+        type="button"
+        id="cart-close-btn"
+        class="btn-close-panel"
+        aria-label="Close shopping bag"
+      >
+        &times;
+      </button>
+    </div>
+
+    <!-- Free Express Shipping Progress -->
+    <div class="shipping-progress-wrap">
+      <p id="shipping-progress-text" class="shipping-progress-text">
+        Add $120.00 more for FREE express shipping
+      </p>
+      <div class="shipping-progress-track" aria-hidden="true">
+        <div id="shipping-progress-fill" class="shipping-progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="drawer-body"></div>
+
+    <!-- Cart Footer with Promo & Totals -->
+    <div id="cart-footer" class="drawer-footer">
+      <form id="promo-form" class="promo-form" novalidate>
+        <label for="promo-code-input" class="sr-only">Promo code</label>
+        <input
+          type="text"
+          id="promo-code-input"
+          class="promo-input"
+          placeholder="Promo code (try NEWME20)"
+          aria-label="Enter promo code"
+        />
+        <button type="submit" class="btn-apply-promo">Apply</button>
+      </form>
+      <p id="promo-feedback" class="promo-feedback" role="status" aria-live="polite"></p>
+
+      <div class="cart-totals">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div id="cart-discount-row" class="total-row discount-row" hidden>
+          <span id="cart-discount-label">Promo (NEWME20 -20%)</span>
+          <span id="cart-discount-amount">-$0.00</span>
+        </div>
+        <div class="total-row">
+          <span>Shipping</span>
+          <span id="cart-shipping">Free</span>
+        </div>
+        <div class="total-row total-final">
+          <span>Estimated Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </div>
+
+      <button type="button" id="checkout-btn" class="btn-checkout">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Slide-Out Wishlist Drawer -->
+  <aside
+    id="wishlist-drawer"
+    class="slide-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wishlist-drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <div>
+        <h2 id="wishlist-drawer-title" class="drawer-title">Saved Wishlist</h2>
+        <p id="wishlist-drawer-subtitle" class="drawer-subtitle">0 saved pieces</p>
+      </div>
+      <button
+        type="button"
+        id="wishlist-close-btn"
+        class="btn-close-panel"
+        aria-label="Close wishlist drawer"
+      >
+        &times;
+      </button>
+    </div>
+    <div id="wishlist-items-container" class="drawer-body"></div>
+  </aside>
+
+  <!-- Login Modal (Google + Email Sign In) -->
+  <div
+    id="login-modal"
+    class="modal-dialog login-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="login-modal-title"
+    hidden
+  >
+    <button
+      type="button"
+      id="login-close-btn"
+      class="modal-close-btn"
+      aria-label="Close login dialog"
+    >
+      &times;
+    </button>
+
+    <div id="login-guest-view" class="login-content">
+      <span class="section-kicker">FASHIONISTA CLUB</span>
+      <h2 id="login-modal-title" class="login-title">Sign In to Your Wardrobe</h2>
+      <p id="login-context-subtitle" class="login-subtitle">
+        Unlock your Member Dashboard, wishlists, saved addresses, order history, VIP coupons &amp; concierge support.
+      </p>
+
+      <!-- Continue with Google Button -->
+      <button type="button" id="google-login-btn" class="btn-google-signin">
+        <svg class="google-g-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <div class="auth-divider" aria-hidden="true">
+        <span>or continue with email</span>
+      </div>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-field">
+          <label for="login-name" class="form-label">Full Name</label>
+          <input
+            type="text"
+            id="login-name"
+            class="form-input"
+            placeholder="e.g. Aria Sharma"
+            aria-label="Full Name"
+            required
+          />
+        </div>
+        <div class="form-field">
+          <label for="login-email" class="form-label">Email Address</label>
+          <input
+            type="email"
+            id="login-email"
+            class="form-input"
+            placeholder="you@example.com"
+            aria-label="Email Address"
+            required
+          />
+        </div>
+        <div class="form-field">
+          <label for="login-password" class="form-label">Password</label>
+          <input
+            type="password"
+            id="login-password"
+            class="form-input"
+            placeholder="Minimum 6 characters"
+            aria-label="Password"
+            required
+          />
+        </div>
+        <p id="login-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn-primary-dark btn-full">
+          Sign In &amp; Open Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interactive Google Sign-In Account Chooser Modal -->
+  <div
+    id="google-auth-modal"
+    class="modal-dialog google-auth-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="google-auth-title"
+    hidden
+  >
+    <button
+      type="button"
+      id="google-auth-close-btn"
+      class="modal-close-btn"
+      aria-label="Close Google sign-in"
+    >
+      &times;
+    </button>
+
+    <div class="google-auth-topbar">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+      </svg>
+      <span>Sign in with Google</span>
+    </div>
+
+    <div id="google-chooser-view" class="google-chooser-body">
+      <div class="google-brand-lockup">
+        <span class="google-app-badge">F</span>
+        <div>
+          <h2 id="google-auth-title" class="google-auth-title">Choose an account</h2>
+          <p class="google-auth-sub">to continue to <strong>FASHIONISTA</strong></p>
+        </div>
+      </div>
+
+      <div id="google-accounts-list" class="google-accounts-list" role="list"></div>
+
+      <button type="button" id="google-use-another-btn" class="google-account-row google-use-another">
+        <span class="google-account-avatar-placeholder" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <line x1="20" y1="8" x2="20" y2="14"></line>
+            <line x1="23" y1="11" x2="17" y2="11"></line>
+          </svg>
+        </span>
+        <span class="google-account-text">
+          <strong>Use another Google account</strong>
+          <small>Enter your Gmail or Google Workspace email</small>
+        </span>
+      </button>
+
+      <div class="google-footer-actions">
+        <button type="button" id="google-back-to-login-btn" class="btn-text-link">
+          &larr; Back to Email Sign In
+        </button>
+      </div>
+    </div>
+
+    <div id="google-custom-view" class="google-chooser-body" hidden>
+      <div class="google-brand-lockup">
+        <span class="google-app-badge">F</span>
+        <div>
+          <h2 class="google-auth-title">Sign in with Google</h2>
+          <p class="google-auth-sub">Use your Google Account to access <strong>FASHIONISTA</strong></p>
+        </div>
+      </div>
+
+      <form id="google-custom-form" class="login-form" novalidate>
+        <div class="form-field">
+          <label for="google-custom-name" class="form-label">Display Name</label>
+          <input
+            type="text"
+            id="google-custom-name"
+            class="form-input"
+            placeholder="e.g. Devika Nair"
+            required
+          />
+        </div>
+        <div class="form-field">
+          <label for="google-custom-email" class="form-label">Google Email Address</label>
+          <input
+            type="email"
+            id="google-custom-email"
+            class="form-input"
+            placeholder="name@gmail.com"
+            required
+          />
+        </div>
+        <p id="google-custom-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        <div class="google-custom-actions">
+          <button type="button" id="google-custom-back-btn" class="btn-outline-dark">
+            Back
+          </button>
+          <button type="submit" class="btn-primary-dark">
+            Continue
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div id="google-loading-view" class="google-loading-view" hidden>
+      <div class="google-spinner" aria-hidden="true"></div>
+      <p id="google-loading-text" class="google-loading-text">Signing in with Google...</p>
+      <p class="google-loading-sub">Syncing your FASHIONISTA Club profile</p>
+    </div>
+  </div>
+
+  <!-- Full Interactive Member Account Dashboard Modal -->
+  <div
+    id="dashboard-modal"
+    class="modal-dialog dashboard-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dash-user-name"
+    hidden
+  >
+    <button
+      type="button"
+      id="dashboard-close-btn"
+      class="modal-close-btn"
+      aria-label="Close member dashboard"
+    >
+      &times;
+    </button>
+
+    <div class="dashboard-shell">
+      <!-- Left Sidebar Navigation -->
+      <aside class="dashboard-sidebar" aria-label="Member dashboard navigation">
+        <div class="dash-user-card">
+          <div id="dash-sidebar-avatar" class="dash-avatar" aria-hidden="true"></div>
+          <div class="dash-user-meta">
+            <div class="dash-user-name-row">
+              <h2 id="dash-user-name" class="dash-user-name">Member</h2>
+            </div>
+            <p id="dash-user-email" class="dash-user-email"></p>
+            <div class="dash-badges-row">
+              <span id="dash-auth-badge" class="dash-auth-badge"></span>
+              <span id="dash-tier-pill" class="dash-tier-pill">450 PTS</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="dash-edit-profile-shortcut"
+            class="dash-quick-edit-btn"
+            aria-label="Edit user profile details"
+            title="Edit Profile Details"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            Edit Details
+          </button>
+        </div>
+
+        <nav class="dashboard-nav" role="tablist" aria-label="Dashboard sections">
+          <button type="button" class="dash-nav-btn active" role="tab" aria-selected="true" data-dash-tab="overview">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Overview</span>
+          </button>
+
+          <button type="button" class="dash-nav-btn" role="tab" aria-selected="false" data-dash-tab="profile">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Edit Profile</span>
+          </button>
+
+          <button type="button" class="dash-nav-btn" role="tab" aria-selected="false" data-dash-tab="wishlist">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span>My Wishlist</span>
+            <span id="dash-nav-badge-wishlist" class="dash-nav-count">0</span>
+          </button>
+
+          <button type="button" class="dash-nav-btn" role="tab" aria-selected="false" data-dash-tab="orders">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <span>Order History</span>
+            <span id="dash-nav-badge-orders" class="dash-nav-count">0</span>
+          </button>
+
+          <button type="button" class="dash-nav-btn" role="tab" aria-selected="false" data-dash-tab="addresses">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Saved Addresses</span>
+            <span id="dash-nav-badge-addresses" class="dash-nav-count">0</span>
+          </button>
+
+          <button type="button" class="dash-nav-btn" role="tab" aria-selected="false" data-dash-tab="coupons">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>My Coupons</span>
+            <span id="dash-nav-badge-coupons" class="dash-nav-count">0</span>
+          </button>
+
+          <button type="button" class="dash-nav-btn" role="tab" aria-selected="false" data-dash-tab="invite">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Invite Friends</span>
+          </button>
+
+          <button type="button" class="dash-nav-btn" role="tab" aria-selected="false" data-dash-tab="support">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>Help &amp; Support</span>
+          </button>
+
+          <button type="button" class="dash-nav-btn" role="tab" aria-selected="false" data-dash-tab="report">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+              <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+            <span>Report App Issue</span>
+          </button>
+        </nav>
+
+        <div class="dashboard-sidebar-footer">
+          <button type="button" id="dash-logout-btn" class="btn-dash-logout">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Log Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Dashboard Workspace -->
+      <div class="dashboard-main">
+        <!-- 1. Overview Tab -->
+        <section id="dash-panel-overview" class="dash-panel" role="tabpanel">
+          <div class="dash-panel-header">
+            <div>
+              <span class="section-kicker">MEMBER DASHBOARD</span>
+              <h3 id="dash-overview-greeting" class="dash-panel-title">Welcome back</h3>
+            </div>
+            <div class="dash-header-actions">
+              <button type="button" class="btn-outline-dark btn-sm" data-dash-jump="profile">
+                Edit User Details
+              </button>
+              <button type="button" id="dash-continue-shopping-btn" class="btn-primary-dark btn-sm">
+                Shop New Drops
+              </button>
+            </div>
+          </div>
+
+          <div id="dash-overview-content" class="dash-overview-content"></div>
+        </section>
+
+        <!-- 2. Edit Profile Tab -->
+        <section id="dash-panel-profile" class="dash-panel" role="tabpanel" hidden>
+          <div class="dash-panel-header">
+            <div>
+              <span class="section-kicker">ACCOUNT SETTINGS</span>
+              <h3 class="dash-panel-title">Edit Personal Details</h3>
+            </div>
+          </div>
+
+          <form id="dash-profile-form" class="dash-form-card" novalidate>
+            <div class="profile-avatar-editor">
+              <div id="profile-avatar-preview" class="dash-avatar dash-avatar-lg"></div>
+              <div class="profile-avatar-controls">
+                <p class="form-label" style="margin: 0 0 0.45rem;">Choose Avatar Style</p>
+                <div id="profile-avatar-presets" class="avatar-preset-row"></div>
+              </div>
+            </div>
+
+            <div class="dash-form-grid">
+              <div class="form-field">
+                <label for="profile-name-input" class="form-label">Full Name *</label>
+                <input type="text" id="profile-name-input" class="form-input" required />
+              </div>
+
+              <div class="form-field">
+                <label for="profile-email-input" class="form-label">Email Address *</label>
+                <input type="email" id="profile-email-input" class="form-input" required />
+              </div>
+
+              <div class="form-field">
+                <label for="profile-phone-input" class="form-label">Phone Number</label>
+                <input type="tel" id="profile-phone-input" class="form-input" placeholder="+1 (555) 000-0000" />
+              </div>
+
+              <div class="form-field">
+                <label for="profile-dob-input" class="form-label">Birthday (for VIP Birthday Perks)</label>
+                <input type="date" id="profile-dob-input" class="form-input" />
+              </div>
+
+              <div class="form-field">
+                <label for="profile-size-select" class="form-label">Preferred Fit Size</label>
+                <select id="profile-size-select" class="form-input">
+                  <option value="XS">XS</option>
+                  <option value="S">S</option>
+                  <option value="M">M</option>
+                  <option value="L">L</option>
+                  <option value="XL">XL</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="profile-dept-select" class="form-label">Favorite Style Edit</label>
+                <select id="profile-dept-select" class="form-input">
+                  <option value="Women">Women</option>
+                  <option value="Men">Men</option>
+                  <option value="Streetwear">Streetwear</option>
+                  <option value="Accessories">Accessories</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="profile-bio-input" class="form-label">Style Bio &amp; Fit Preferences</label>
+              <textarea id="profile-bio-input" class="form-input form-textarea" rows="2" placeholder="Tell us about your fit style (e.g. oversized blazers, relaxed denim)..."></textarea>
+            </div>
+
+            <div class="profile-prefs-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="profile-pref-drops" />
+                <span class="checkbox-box" aria-hidden="true"></span>
+                <span class="checkbox-text">Early access alerts for SS26 flash drops</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="profile-pref-sms" />
+                <span class="checkbox-box" aria-hidden="true"></span>
+                <span class="checkbox-text">SMS order &amp; delivery updates</span>
+              </label>
+            </div>
+
+            <p id="profile-form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+
+            <div class="dash-form-actions">
+              <button type="submit" class="btn-primary-dark">Save Profile Changes</button>
+              <button type="button" id="profile-reset-btn" class="btn-outline-dark">Discard Unsaved</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 3. My Wishlist Tab -->
+        <section id="dash-panel-wishlist" class="dash-panel" role="tabpanel" hidden>
+          <div class="dash-panel-header">
+            <div>
+              <span class="section-kicker">CURATED SAVES</span>
+              <h3 class="dash-panel-title">My Wishlist</h3>
+            </div>
+            <div class="dash-header-actions">
+              <button type="button" id="dash-wishlist-add-all-btn" class="btn-primary-dark btn-sm">
+                Move All to Bag
+              </button>
+            </div>
+          </div>
+
+          <div id="dash-wishlist-container" class="dash-wishlist-grid"></div>
+        </section>
+
+        <!-- 4. Order History Tab -->
+        <section id="dash-panel-orders" class="dash-panel" role="tabpanel" hidden>
+          <div class="dash-panel-header">
+            <div>
+              <span class="section-kicker">PURCHASES &amp; TRACKING</span>
+              <h3 class="dash-panel-title">Order History</h3>
+            </div>
+          </div>
+
+          <div class="dash-toolbar-row">
+            <div id="orders-status-filters" class="dash-pill-filters" role="group" aria-label="Filter orders by status">
+              <button type="button" class="dash-pill-btn active" data-order-filter="all">All</button>
+              <button type="button" class="dash-pill-btn" data-order-filter="Processing">Processing</button>
+              <button type="button" class="dash-pill-btn" data-order-filter="In Transit">In Transit</button>
+              <button type="button" class="dash-pill-btn" data-order-filter="Delivered">Delivered</button>
+              <button type="button" class="dash-pill-btn" data-order-filter="Cancelled">Cancelled</button>
+            </div>
+            <input
+              type="search"
+              id="orders-search-input"
+              class="form-input dash-search-compact"
+              placeholder="Search order # or piece..."
+              aria-label="Search orders"
+            />
+          </div>
+
+          <div id="dash-orders-list" class="dash-stack-list"></div>
+        </section>
+
+        <!-- 5. Saved Addresses Tab -->
+        <section id="dash-panel-addresses" class="dash-panel" role="tabpanel" hidden>
+          <div class="dash-panel-header">
+            <div>
+              <span class="section-kicker">SHIPPING BOOK</span>
+              <h3 class="dash-panel-title">Saved Addresses</h3>
+            </div>
+            <button type="button" id="add-address-btn" class="btn-primary-dark btn-sm">
+              + Add New Address
+            </button>
+          </div>
+
+          <form id="address-form-card" class="dash-form-card" hidden novalidate>
+            <h4 id="address-form-heading" class="dash-card-subtitle">Add Shipping Address</h4>
+            <input type="hidden" id="address-edit-id" value="" />
+
+            <div class="dash-form-grid">
+              <div class="form-field">
+                <label for="addr-label" class="form-label">Address Label *</label>
+                <select id="addr-label" class="form-input">
+                  <option value="Home">Home</option>
+                  <option value="Work">Work / Office</option>
+                  <option value="Campus">Campus</option>
+                  <option value="Studio">Studio</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="addr-recipient" class="form-label">Recipient Full Name *</label>
+                <input type="text" id="addr-recipient" class="form-input" placeholder="Aria Sharma" required />
+              </div>
+              <div class="form-field">
+                <label for="addr-phone" class="form-label">Phone Number *</label>
+                <input type="tel" id="addr-phone" class="form-input" placeholder="+1 (555) 234-8910" required />
+              </div>
+              <div class="form-field">
+                <label for="addr-street" class="form-label">Street Address &amp; Apt *</label>
+                <input type="text" id="addr-street" class="form-input" placeholder="245 Mercer St, Apt 4B" required />
+              </div>
+              <div class="form-field">
+                <label for="addr-city" class="form-label">City *</label>
+                <input type="text" id="addr-city" class="form-input" placeholder="New York" required />
+              </div>
+              <div class="form-field">
+                <label for="addr-state" class="form-label">State / Province *</label>
+                <input type="text" id="addr-state" class="form-input" placeholder="NY" required />
+              </div>
+              <div class="form-field">
+                <label for="addr-zip" class="form-label">ZIP / Postal Code *</label>
+                <input type="text" id="addr-zip" class="form-input" placeholder="10012" required />
+              </div>
+              <div class="form-field">
+                <label for="addr-country" class="form-label">Country *</label>
+                <input type="text" id="addr-country" class="form-input" value="United States" required />
+              </div>
+            </div>
+
+            <label class="checkbox-label" style="margin-top: 0.25rem;">
+              <input type="checkbox" id="addr-is-default" />
+              <span class="checkbox-box" aria-hidden="true"></span>
+              <span class="checkbox-text">Set as default shipping address</span>
+            </label>
+
+            <p id="address-form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+
+            <div class="dash-form-actions">
+              <button type="submit" class="btn-primary-dark">Save Address</button>
+              <button type="button" id="cancel-address-btn" class="btn-outline-dark">Cancel</button>
+            </div>
+          </form>
+
+          <div id="dash-addresses-list" class="dash-addresses-grid"></div>
+        </section>
+
+        <!-- 6. My Coupons Tab -->
+        <section id="dash-panel-coupons" class="dash-panel" role="tabpanel" hidden>
+          <div class="dash-panel-header">
+            <div>
+              <span class="section-kicker">REWARDS WALLET</span>
+              <h3 class="dash-panel-title">My Coupons</h3>
+            </div>
+          </div>
+
+          <form id="dash-redeem-coupon-form" class="coupon-redeem-bar" novalidate>
+            <label for="dash-redeem-input" class="sr-only">Redeem promo or reward code</label>
+            <input
+              type="text"
+              id="dash-redeem-input"
+              class="form-input"
+              placeholder="Have a secret code? Try WELCOME15 or FLASH25..."
+            />
+            <button type="submit" class="btn-primary-dark btn-sm">Claim Coupon</button>
+          </form>
+          <p id="dash-redeem-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+
+          <div id="coupons-filter-pills" class="dash-pill-filters" role="group" aria-label="Filter coupons">
+            <button type="button" class="dash-pill-btn active" data-coupon-filter="available">Available</button>
+            <button type="button" class="dash-pill-btn" data-coupon-filter="applied">Applied in Bag</button>
+            <button type="button" class="dash-pill-btn" data-coupon-filter="used">Used / Expired</button>
+          </div>
+
+          <div id="dash-coupons-list" class="dash-coupons-grid"></div>
+        </section>
+
+        <!-- 7. Invite Friends Tab -->
+        <section id="dash-panel-invite" class="dash-panel" role="tabpanel" hidden>
+          <div class="dash-panel-header">
+            <div>
+              <span class="section-kicker">REFERRAL PERKS</span>
+              <h3 class="dash-panel-title">Invite Friends</h3>
+            </div>
+          </div>
+
+          <div id="dash-invite-hero" class="invite-hero-card"></div>
+
+          <div class="dash-two-col">
+            <form id="invite-friend-form" class="dash-form-card" novalidate>
+              <h4 class="dash-card-subtitle">Send a Personal Invite</h4>
+              <p class="dash-muted-copy">
+                Your friend gets 20% off their first order, and you unlock a <strong id="invite-reward-copy">$20</strong> reward coupon as soon as they join.
+              </p>
+              <div class="form-field">
+                <label for="invite-friend-name" class="form-label">Friend's Name *</label>
+                <input type="text" id="invite-friend-name" class="form-input" placeholder="e.g. Liam Patel" required />
+              </div>
+              <div class="form-field">
+                <label for="invite-friend-email" class="form-label">Friend's Email *</label>
+                <input type="email" id="invite-friend-email" class="form-input" placeholder="friend@example.com" required />
+              </div>
+              <div class="form-field">
+                <label for="invite-friend-note" class="form-label">Personal Note (Optional)</label>
+                <input type="text" id="invite-friend-note" class="form-input" placeholder="Check out these SS26 linen blazers!" />
+              </div>
+              <p id="invite-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+              <button type="submit" class="btn-primary-dark btn-full">Send Invite</button>
+            </form>
+
+            <div class="dash-form-card">
+              <div class="dash-card-header-inline">
+                <h4 class="dash-card-subtitle">Invited Friends &amp; Rewards</h4>
+                <span id="invite-stats-summary" class="dash-tier-pill"></span>
+              </div>
+              <div id="dash-invited-list" class="dash-stack-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Help & Support Tab -->
+        <section id="dash-panel-support" class="dash-panel" role="tabpanel" hidden>
+          <div class="dash-panel-header">
+            <div>
+              <span class="section-kicker">24/7 CONCIERGE</span>
+              <h3 class="dash-panel-title">Help &amp; Support</h3>
+            </div>
+          </div>
+
+          <div class="support-contact-strip">
+            <div class="support-contact-chip">
+              <strong>Email Concierge</strong>
+              <span>hello@fashionista.studio</span>
+            </div>
+            <div class="support-contact-chip">
+              <strong>Avg. Response</strong>
+              <span>Under 2 Hours</span>
+            </div>
+            <div class="support-contact-chip">
+              <strong>Complimentary Returns</strong>
+              <span>30 Days Unworn</span>
+            </div>
+          </div>
+
+          <div class="dash-two-col">
+            <!-- FAQ Search & Accordion -->
+            <div class="dash-form-card">
+              <h4 class="dash-card-subtitle">Frequently Asked Questions</h4>
+              <input
+                type="search"
+                id="support-faq-search"
+                class="form-input"
+                placeholder="Search shipping, returns, coupons, Google login..."
+                aria-label="Search FAQs"
+              />
+              <div id="support-faq-list" class="faq-accordion-list"></div>
+            </div>
+
+            <!-- Interactive Live Concierge Chat -->
+            <div class="dash-form-card concierge-card">
+              <div class="dash-card-header-inline">
+                <h4 class="dash-card-subtitle">Live Style &amp; Order Concierge</h4>
+                <span class="concierge-online-dot">Online</span>
+              </div>
+              <div id="concierge-chat-log" class="concierge-chat-log" aria-live="polite"></div>
+              <div class="concierge-quick-prompts">
+                <button type="button" class="dash-pill-btn" data-concierge-prompt="Where is my latest order?">Latest order status</button>
+                <button type="button" class="dash-pill-btn" data-concierge-prompt="What coupons can I use?">Active coupons</button>
+                <button type="button" class="dash-pill-btn" data-concierge-prompt="How do returns work?">Return policy</button>
+              </div>
+              <form id="concierge-chat-form" class="concierge-chat-form" novalidate>
+                <label for="concierge-chat-input" class="sr-only">Message support concierge</label>
+                <input
+                  type="text"
+                  id="concierge-chat-input"
+                  class="form-input"
+                  placeholder="Ask about orders, sizing, shipping..."
+                />
+                <button type="submit" class="btn-primary-dark btn-sm">Send</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Support Ticket Creation & History -->
+          <div class="dash-two-col" style="margin-top: 1.15rem;">
+            <form id="support-ticket-form" class="dash-form-card" novalidate>
+              <h4 class="dash-card-subtitle">Open a Support Ticket</h4>
+              <div class="dash-form-grid">
+                <div class="form-field">
+                  <label for="ticket-topic" class="form-label">Topic *</label>
+                  <select id="ticket-topic" class="form-input">
+                    <option value="Order & Delivery Inquiry">Order &amp; Delivery Inquiry</option>
+                    <option value="Return or Exchange">Return or Exchange</option>
+                    <option value="Sizing & Styling Help">Sizing &amp; Styling Help</option>
+                    <option value="Coupons & Billing">Coupons &amp; Billing</option>
+                    <option value="Account & Google Sign-In">Account &amp; Google Sign-In</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="ticket-order-select" class="form-label">Related Order (Optional)</label>
+                  <select id="ticket-order-select" class="form-input"></select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="ticket-message" class="form-label">How can we help? *</label>
+                <textarea id="ticket-message" class="form-input form-textarea" rows="3" placeholder="Share order details, sizing questions, or delivery requests..." required></textarea>
+              </div>
+              <p id="ticket-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+              <button type="submit" class="btn-primary-dark">Submit Support Ticket</button>
+            </form>
+
+            <div class="dash-form-card">
+              <h4 class="dash-card-subtitle">Your Support Tickets</h4>
+              <div id="dash-tickets-list" class="dash-stack-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. Report App Issue Tab -->
+        <section id="dash-panel-report" class="dash-panel" role="tabpanel" hidden>
+          <div class="dash-panel-header">
+            <div>
+              <span class="section-kicker">QUALITY &amp; FEEDBACK</span>
+              <h3 class="dash-panel-title">Report App Issue</h3>
+            </div>
+          </div>
+
+          <div class="dash-two-col">
+            <form id="report-issue-form" class="dash-form-card" novalidate>
+              <h4 class="dash-card-subtitle">Submit a Bug or Experience Issue</h4>
+              <div class="dash-form-grid">
+                <div class="form-field">
+                  <label for="issue-category" class="form-label">Category *</label>
+                  <select id="issue-category" class="form-input">
+                    <option value="UI / Visual Glitch">UI / Visual Glitch</option>
+                    <option value="Search & Filters">Search &amp; Filters</option>
+                    <option value="Bag & Checkout">Bag &amp; Checkout</option>
+                    <option value="Wishlist Sync">Wishlist Sync</option>
+                    <option value="Google Login / Account">Google Login / Account</option>
+                    <option value="Performance / Slow Load">Performance / Slow Load</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="issue-severity" class="form-label">Severity *</label>
+                  <select id="issue-severity" class="form-input">
+                    <option value="Low">Low — Minor visual polish</option>
+                    <option value="Medium" selected>Medium — Functional annoyance</option>
+                    <option value="High">High — Feature not working</option>
+                    <option value="Critical">Critical — Blocking checkout / login</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="issue-area" class="form-label">Affected Area</label>
+                <select id="issue-area" class="form-input">
+                  <option value="Member Dashboard">Member Dashboard</option>
+                  <option value="Product Catalog & Filters">Product Catalog &amp; Filters</option>
+                  <option value="Quick View Modal">Quick View Modal</option>
+                  <option value="Shopping Bag & Checkout">Shopping Bag &amp; Checkout</option>
+                  <option value="Header & Search">Header &amp; Search</option>
+                  <option value="Mobile Layout">Mobile Layout</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="issue-summary" class="form-label">Issue Summary *</label>
+                <input type="text" id="issue-summary" class="form-input" placeholder="Short description of what went wrong..." required />
+              </div>
+
+              <div class="form-field">
+                <label for="issue-steps" class="form-label">Steps to Reproduce *</label>
+                <textarea id="issue-steps" class="form-input form-textarea" rows="3" placeholder="1. Go to... 2. Click on... 3. Notice that..." required></textarea>
+              </div>
+
+              <label class="checkbox-label">
+                <input type="checkbox" id="issue-include-diag" checked />
+                <span class="checkbox-box" aria-hidden="true"></span>
+                <span class="checkbox-text">Attach live browser &amp; viewport diagnostics</span>
+              </label>
+
+              <div id="issue-diag-preview" class="diag-preview-box"></div>
+
+              <p id="issue-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+              <button type="submit" class="btn-primary-dark">Submit Issue Report</button>
+            </form>
+
+            <div class="dash-form-card">
+              <h4 class="dash-card-subtitle">Reported App Issues</h4>
+              <div id="reported-issues-list" class="dash-stack-list"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Express Checkout Modal (Links Bag, Saved Addresses, Coupons & Order History) -->
+  <div
+    id="checkout-modal"
+    class="modal-dialog checkout-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkout-modal-title"
+    hidden
+  >
+    <button
+      type="button"
+      id="checkout-close-btn"
+      class="modal-close-btn"
+      aria-label="Close checkout"
+    >
+      &times;
+    </button>
+
+    <div id="checkout-form-view" class="checkout-content">
+      <span class="section-kicker">EXPRESS CHECKOUT</span>
+      <h2 id="checkout-modal-title" class="login-title">Complete Your Order</h2>
+
+      <form id="checkout-form" class="checkout-grid" novalidate>
+        <div class="checkout-left">
+          <div class="checkout-block">
+            <div class="dash-card-header-inline">
+              <h3 class="dash-card-subtitle">1. Shipping Address</h3>
+              <button type="button" id="checkout-signin-shortcut" class="btn-text-link" hidden>
+                Sign in with Google for saved addresses
+              </button>
+            </div>
+            <div id="checkout-saved-addresses" class="checkout-address-options"></div>
+
+            <div id="checkout-manual-address" class="dash-form-grid" style="margin-top: 0.75rem;">
+              <div class="form-field">
+                <label for="co-name" class="form-label">Full Name *</label>
+                <input type="text" id="co-name" class="form-input" placeholder="Aria Sharma" />
+              </div>
+              <div class="form-field">
+                <label for="co-phone" class="form-label">Phone *</label>
+                <input type="tel" id="co-phone" class="form-input" placeholder="+1 (555) 234-8910" />
+              </div>
+              <div class="form-field" style="grid-column: 1 / -1;">
+                <label for="co-street" class="form-label">Street Address *</label>
+                <input type="text" id="co-street" class="form-input" placeholder="245 Mercer St, Apt 4B" />
+              </div>
+              <div class="form-field">
+                <label for="co-city" class="form-label">City *</label>
+                <input type="text" id="co-city" class="form-input" placeholder="New York" />
+              </div>
+              <div class="form-field">
+                <label for="co-zip" class="form-label">ZIP / Postal Code *</label>
+                <input type="text" id="co-zip" class="form-input" placeholder="10012" />
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-block">
+            <h3 class="dash-card-subtitle">2. Payment Method</h3>
+            <div class="checkout-payment-grid">
+              <label class="payment-option-card">
+                <input type="radio" name="payment-method" value="Card ending in •••• 4242" checked />
+                <span>💳 Card •••• 4242</span>
+              </label>
+              <label class="payment-option-card">
+                <input type="radio" name="payment-method" value="Google Pay" />
+                <span>⚡ Google Pay</span>
+              </label>
+              <label class="payment-option-card">
+                <input type="radio" name="payment-method" value="Cash on Delivery" />
+                <span>📦 Cash on Delivery</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-right">
+          <h3 class="dash-card-subtitle">Order Summary</h3>
+          <div id="checkout-items-summary" class="checkout-items-summary"></div>
+          <div class="checkout-coupon-box">
+            <label for="checkout-coupon-select" class="form-label">Apply Coupon</label>
+            <select id="checkout-coupon-select" class="form-input"></select>
+          </div>
+          <div id="checkout-totals-summary" class="cart-totals"></div>
+          <p id="checkout-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn-checkout">
+            Place Order Now
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div id="checkout-success-view" class="checkout-success-view" hidden>
+      <div class="checkout-success-icon" aria-hidden="true">✓</div>
+      <span class="section-kicker">ORDER CONFIRMED</span>
+      <h2 class="login-title">Thank you for your order!</h2>
+      <p id="checkout-success-meta" class="login-subtitle"></p>
+      <div class="checkout-success-actions">
+        <button type="button" id="checkout-view-order-btn" class="btn-primary-dark">
+          Track in Order History
+        </button>
+        <button type="button" id="checkout-continue-btn" class="btn-outline-dark">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Notification Region -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
